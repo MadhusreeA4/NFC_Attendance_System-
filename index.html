@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern NFC Attendance Management System for Faculty and Students">
+    <title>Nexus Attendance | NFC Integration</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob-bg"></div>
+    <div class="blob-bg blob-bg-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-nfc-symbol"></i>
+            <span>Nexus<strong>Attendance</strong></span>
+        </div>
+        <div class="user-profile">
+            <div class="avatar">Prof.</div>
+            <span>Dr. Sarah Jenkins</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Main Scanner Section -->
+        <section class="scanner-section">
+            <div class="glass-card scanner-card">
+                <div class="scanner-header">
+                    <h2>Session: CS-401 Advanced Web</h2>
+                    <span class="status-badge pulse"><i class="fa-solid fa-wifi"></i> NFC Ready</span>
+                </div>
+                
+                <div class="nfc-reader-container" id="nfcReaderArea">
+                    <div class="reader-circles">
+                        <div class="circle circle-1"></div>
+                        <div class="circle circle-2"></div>
+                        <div class="circle circle-3"></div>
+                        <i class="fa-brands fa-nfc-directional nfc-icon"></i>
+                    </div>
+                    <p class="reader-text">Tap Student ID Card to the Device</p>
+                    <p class="reader-subtext">Waiting for NFC tag...</p>
+                </div>
+
+                <div class="scan-actions">
+                    <button class="btn btn-primary" id="btnSimulate">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Simulate Scan
+                    </button>
+                    <button class="btn btn-secondary" id="btnNfcApi" style="display:none;">
+                        <i class="fa-brands fa-nfc-symbol"></i> Start Real NFC
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Latest Scan Alert -->
+            <div class="scan-alert hidden" id="scanAlert">
+                <div class="alert-icon"><i class="fa-solid fa-check"></i></div>
+                <div class="alert-content">
+                    <h4 id="alertName">Jane Doe</h4>
+                    <p id="alertId">ID: 2024-001 &bull; <span class="time" id="alertTime">09:02 AM</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance Dashboard -->
+        <section class="dashboard-section">
+            <div class="glass-card dashboard-card">
+                <div class="dashboard-header">
+                    <h3><i class="fa-solid fa-clipboard-user"></i> Live Attendance Log</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="label">Total</span>
+                            <span class="value">45</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Present</span>
+                            <span class="value highlight" id="presentCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>ID Number</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceList">
+                            <!-- Empty State -->
+                            <tr id="emptyState">
+                                <td colspan="4" class="text-center empty-message">
+                                    <i class="fa-regular fa-folder-open"></i> No scans yet. Waiting for attendance.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="dashboard-footer">
+                    <button class="btn btn-outline"><i class="fa-solid fa-download"></i> Export CSV</button>
+                    <button class="btn btn-text" id="btnClearLog">Clear Log</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
